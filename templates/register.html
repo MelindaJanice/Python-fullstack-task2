@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="logo">🔐</div>
+        <h1>Create Account</h1>
+        <p>Register to access the dashboard.</p>
+    </div>
+</section>
+
+<main class="container">
+    <div class="card auth-card">
+        <h2>Register</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="post" class="auth-form">
+            <input name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password (min 6 characters)" required>
+            <button type="submit">Create Account</button>
+        </form>
+        <p class="switch">Already have an account? <a href="/login">Login</a></p>
+    </div>
+</main>
+
+</body>
+</html>

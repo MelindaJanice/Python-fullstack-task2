@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="logo">👋</div>
+        <h1>Welcome, {{ user }}</h1>
+        <p>Manage your data here. This page is only for logged-in users.</p>
+    </div>
+</section>
+
+<main class="container">
+
+    <div class="stats">
+        <div class="stat">
+            <span class="stat-icon blue">👤</span>
+            <div>
+                <h3>{{ user }}</h3>
+                <p>Logged in as</p>
+            </div>
+        </div>
+        <div class="stat">
+            <span class="stat-icon green">📇</span>
+            <div>
+                <h3>{{ contacts|length }}</h3>
+                <p>Total Contacts</p>
+            </div>
+        </div>
+        <div class="stat">
+            <span class="stat-icon purple">🔒</span>
+            <div>
+                <h3>Active</h3>
+                <p>Session</p>
+            </div>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+        <h2>➕ Add New Contact</h2>
+        <form method="POST" class="user-form">
+            <input type="text" name="name" placeholder="Full name" required>
+            <input type="email" name="email" placeholder="Email address" pattern="[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}" title="Enter a valid email like name@gmail.com" required>
+            <button type="submit">Add Contact</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>📋 All Contacts</h2>
+            <input type="text" id="search" class="search" placeholder="🔍 Search...">
+        </div>
+
+        <div class="table-wrap">
+            <table id="contactTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in contacts %}
+                    <tr>
+                        <td><span class="id-pill">#{{ c.id }}</span></td>
+                        <td>
+                            <div class="user-cell">
+                                <span class="avatar c{{ loop.index0 % 6 }}">{{ c.name[0]|upper }}</span>
+                                <span class="user-name">{{ c.name }}</span>
+                            </div>
+                        </td>
+                        <td class="email">{{ c.email }}</td>
+                        <td>
+                            <div class="actions">
+                                <a href="/edit/{{ c.id }}" class="btn-edit">Edit</a>
+                                <form method="POST" action="/delete/{{ c.id }}" onsubmit="return confirm('Delete this contact?');">
+                                    <button type="submit" class="btn-delete">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="empty">
+                            <div class="empty-icon">📭</div>
+                            No contacts yet. Add your first one above.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+     <div class="card">
+        <a href="/change-password" class="btn-edit">Change Password</a>
+        <a href="/logout" class="btn-logout">Logout</a>
+    </div>
+
+</main>
+
+<script>
+    document.getElementById('search').addEventListener('input', function () {
+        var q = this.value.toLowerCase();
+        document.querySelectorAll('#contactTable tbody tr').forEach(function (row) {
+            row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+    });
+</script>
+
+</body>
+</html>
