@@ -28,3 +28,31 @@ This project extends [Task 1: User Management Web Application](https://github.co
 - Sessions: Flask built-in session
 
 ## Project Structure
+```
+python-fullstack-task2/
+├── app.py
+├── init_db.py
+├── database.db
+├── README.md
+├── templates/
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── edit.html
+│   └── change_password.html
+└── static/
+    └── style.css
+```
+
+## Database
+- `users` (id, username UNIQUE, password hashed)
+- `contacts` (id, name, email)
+
+## How to Run
+1. `pip install flask werkzeug`
+2. `python init_db.py`
+3. `python app.py`
+4. After running `app.py`, the application can be opened in the browser at http://127.0.0.1:5000/register
+
+## Screenshots
+Registration, Login and Dashboard screenshots are submitted with the project.
